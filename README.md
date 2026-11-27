@@ -2,7 +2,7 @@
 
 Automated 24/7 cloud pipeline using **GitHub Actions** + **Zapier**:
 1. **GitHub Actions** runs daily at `12:30 UTC` (**6:00 PM IST**) + a random `0–90 minute` delay (`6:00 PM – 7:30 PM IST`).
-2. `cloud/generate_post.py` reads `curriculum.json` & `history.json`, generates a 7-slide sequential Data & AI lesson + caption via Gemini (`gemini-2.5-flash`), renders `1080x1350` PNGs (`Pillow`), commits them to `main`, and publishes a **GitHub Release** with the caption as release notes and the slide PNGs as assets.
+2. `cloud/generate_post.py` reads `curriculum.json` & `history.json`, generates a 7-slide sequential Data & AI lesson + caption via Gemini (`gemini-3.8-flash`), renders `1080x1350` PNGs (`Pillow`), commits them to `main`, and publishes a **GitHub Release** with the caption as release notes and the slide PNGs as assets.
 3. **Zapier (2-step Zap)** triggers on **GitHub → New Release** and calls **Instagram for Business → Publish Photo(s)** using the Release assets + Release body caption.
 
 ---

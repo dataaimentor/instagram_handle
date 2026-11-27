@@ -19,7 +19,7 @@ CURRICULUM_PATH = ROOT / "curriculum.json"
 HISTORY_PATH = ROOT / "history.json"
 
 IST = timezone(timedelta(hours=5, minutes=30))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 W, H = 1080, 1350
 PAD_X = 76
