@@ -20,10 +20,11 @@ CURRICULUM_PATH = ROOT / "curriculum.json"
 HISTORY_PATH = ROOT / "history.json"
 
 IST = timezone(timedelta(hours=5, minutes=30))
-GEMINI_MODELS = [
+DEFAULT_MODELS = [
     m.strip()
     for m in os.environ.get(
-        "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.8-flash-lite,gemini-2.5-flash"
+        "GEMINI_MODEL",
+        "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash,gemini-3.1-pro",
     ).split(",")
     if m.strip()
 ]
@@ -59,8 +60,49 @@ def load_font(size: int, bold: bool = False, mono: bool = False) -> ImageFont.Fr
     return ImageFont.load_default()
 
 
+def discover_models(api_key: str) -> list[str]:
+    """Discover generateContent models available for this API key, prioritized."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    candidates: list[str] = []
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for m in data.get("models", []):
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            name = m.get("name", "").removeprefix("models/")
+            lower = name.lower()
+            if any(skip in lower for skip in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
+                continue
+            if "gemini" in lower:
+                candidates.append(name)
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}", file=sys.stderr)
+
+    def rank(name: str) -> tuple[int, str]:
+        lower = name.lower()
+        if lower == "gemini-3.8-flash":
+            return (0, lower)
+        if "3." in lower and "flash" in lower:
+            return (1, lower)
+        if "flash" in lower:
+            return (2, lower)
+        if "3." in lower and "pro" in lower:
+            return (3, lower)
+        if "pro" in lower:
+            return (4, lower)
+        return (5, lower)
+
+    ordered = list(DEFAULT_MODELS)
+    for c in sorted(set(candidates), key=rank):
+        if c not in ordered:
+            ordered.append(c)
+    print(f"Candidate Gemini models: {ordered[:10]}", file=sys.stderr)
+    return ordered[:10]
+
+
 def call_gemini(prompt: str, api_key: str) -> dict:
-    """Call Gemini REST API with retries and model fallback, returning parsed JSON."""
+    """Call Gemini REST API with dynamic model discovery, retries, and fallback."""
     payload = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -71,38 +113,43 @@ def call_gemini(prompt: str, api_key: str) -> dict:
         }
     ).encode("utf-8")
 
+    models = discover_models(api_key)
     last_err: Exception | None = None
-    for model in GEMINI_MODELS:
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={api_key}"
-        )
-        for attempt, delay in enumerate((0, 5, 15, 30), start=1):
-            if delay:
-                print(f"Retrying {model} (attempt {attempt}) in {delay}s...", file=sys.stderr)
-                time.sleep(delay)
-            req = urllib.request.Request(
-                url,
-                data=payload,
-                headers={"Content-Type": "application/json"},
-                method="POST",
+    for round_delay in (0, 15):
+        if round_delay:
+            print(f"All models busy; waiting {round_delay}s before second pass...", file=sys.stderr)
+            time.sleep(round_delay)
+        for model in models:
+            url = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent?key={api_key}"
             )
-            try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(text)
-            except urllib.error.HTTPError as exc:
-                body = exc.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"Gemini API error {exc.code} ({model}): {body}")
-                if exc.code == 404:
-                    break  # try next fallback model immediately
-                if exc.code in (429, 500, 502, 503, 504):
+            for attempt, delay in enumerate((0, 4), start=1):
+                if delay:
+                    print(f"Retrying {model} (attempt {attempt}) in {delay}s...", file=sys.stderr)
+                    time.sleep(delay)
+                req = urllib.request.Request(
+                    url,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=90) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                    text = data["candidates"][0]["content"]["parts"][0]["text"]
+                    return json.loads(text)
+                except urllib.error.HTTPError as exc:
+                    body = exc.read().decode("utf-8", errors="replace")
+                    last_err = RuntimeError(f"Gemini API error {exc.code} ({model}): {body}")
+                    if exc.code in (400, 404):
+                        break  # model unavailable or unsupported on this endpoint
+                    if exc.code in (429, 500, 502, 503, 504):
+                        continue
+                    raise last_err from exc
+                except (urllib.error.URLError, TimeoutError) as exc:
+                    last_err = RuntimeError(f"Network error ({model}): {exc}")
                     continue
-                raise last_err from exc
-            except (urllib.error.URLError, TimeoutError) as exc:
-                last_err = RuntimeError(f"Network error ({model}): {exc}")
-                continue
 
     raise last_err or RuntimeError("Gemini API failed with unknown error")
 
