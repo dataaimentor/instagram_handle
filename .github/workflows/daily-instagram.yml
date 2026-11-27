@@ -50,6 +50,5 @@ jobs:
         run: |
           TAG=$(python -c "import json; print(json.load(open('latest_post.json'))['tag'])")
           TITLE=$(python -c "import json; print(json.load(open('latest_post.json'))['title'])")
-          CAPTION=$(python -c "import json; print(json.load(open('latest_post.json'))['caption'])")
           FILES=$(python -c "import json; print(' '.join(json.load(open('latest_post.json'))['slide_files']))")
-          gh release create "$TAG" $FILES --title "$TITLE" --notes "$CAPTION"
+          gh release create "$TAG" $FILES --title "$TITLE" --notes-file latest_caption.txt

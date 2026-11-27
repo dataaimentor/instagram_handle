@@ -2,3 +2,4 @@ slides/**/_html/
 __pycache__/
 *.pyc
 .env
+latest_caption.txt

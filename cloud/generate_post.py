@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import textwrap
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,7 +20,13 @@ CURRICULUM_PATH = ROOT / "curriculum.json"
 HISTORY_PATH = ROOT / "history.json"
 
 IST = timezone(timedelta(hours=5, minutes=30))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MODELS = [
+    m.strip()
+    for m in os.environ.get(
+        "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.8-flash-lite,gemini-2.5-flash"
+    ).split(",")
+    if m.strip()
+]
 
 W, H = 1080, 1350
 PAD_X = 76
@@ -53,33 +60,51 @@ def load_font(size: int, bold: bool = False, mono: bool = False) -> ImageFont.Fr
 
 
 def call_gemini(prompt: str, api_key: str) -> dict:
-    """Call Gemini REST API with JSON response mode and return parsed dict."""
-    url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{GEMINI_MODEL}:generateContent?key={api_key}"
-    )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.7,
-            "responseMimeType": "application/json",
-        },
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Gemini API error {exc.code}: {body}") from exc
+    """Call Gemini REST API with retries and model fallback, returning parsed JSON."""
+    payload = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.7,
+                "responseMimeType": "application/json",
+            },
+        }
+    ).encode("utf-8")
 
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    last_err: Exception | None = None
+    for model in GEMINI_MODELS:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={api_key}"
+        )
+        for attempt, delay in enumerate((0, 5, 15, 30), start=1):
+            if delay:
+                print(f"Retrying {model} (attempt {attempt}) in {delay}s...", file=sys.stderr)
+                time.sleep(delay)
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(text)
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode("utf-8", errors="replace")
+                last_err = RuntimeError(f"Gemini API error {exc.code} ({model}): {body}")
+                if exc.code == 404:
+                    break  # try next fallback model immediately
+                if exc.code in (429, 500, 502, 503, 504):
+                    continue
+                raise last_err from exc
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_err = RuntimeError(f"Network error ({model}): {exc}")
+                continue
+
+    raise last_err or RuntimeError("Gemini API failed with unknown error")
 
 
 def flatten_lessons(curriculum: dict) -> list[dict]:
@@ -431,6 +456,7 @@ def main() -> int:
         "slide_files": [str(p) for p in png_paths],
     }
     (ROOT / "latest_post.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "latest_caption.txt").write_text(caption, encoding="utf-8")
     print(json.dumps(meta, indent=2))
     return 0
 
