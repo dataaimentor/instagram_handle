@@ -1,0 +1,139 @@
+{
+  "lesson": {
+    "week": 1,
+    "day": 1,
+    "total_days": 7,
+    "series_title": "Data Engineering Series",
+    "pillar": "Data Engineering",
+    "title": "What Data Engineering Really Does",
+    "focus": "Raw events to reliable analytics & AI inputs, roles of ingestion, storage, transformation, and serving."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "WEEK 1 \u2022 DAY 1/7 \u2022 DATA ENGINEERING",
+      "title": "What Data Engineering Actually Does in Production",
+      "subtitle": "Transforming chaotic, raw event streams into reliable inputs for AI and business analytics.",
+      "cta": "Swipe to learn step-by-step ->"
+    },
+    {
+      "type": "cards",
+      "tag": "WHY IT MATTERS",
+      "title": "The Silent Backbone of AI & Analytics",
+      "subtitle": "Why models and dashboards fail without proper data architecture.",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Without Data Engineering",
+          "body": "Raw app logs are messy, inconsistent, and slow. Direct queries crash production databases and corrupt downstream AI inputs."
+        },
+        {
+          "tone": "cyan",
+          "heading": "With Data Engineering",
+          "body": "Data is ingested, sanitized, and structured automatically into scalable storage\u2014giving ML models and analytics 99.9% reliable uptime."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "tag": "CORE MENTAL MODEL",
+      "title": "The 4 Pillars of Data Engineering",
+      "subtitle": "How raw bytes turn into high-value business assets.",
+      "bullets": [
+        {
+          "label": "1. Ingestion & Storage",
+          "text": "Capturing high-volume raw streams into scalable data lakes (S3, Iceberg)."
+        },
+        {
+          "label": "2. Transformation",
+          "text": "Cleaning, enforcing schemas, and modeling raw data into analytical tables."
+        },
+        {
+          "label": "3. Serving & Governance",
+          "text": "Delivering secure, optimized tables to BI tools, feature stores, and LLMs."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "tag": "PIPELINE FLOW",
+      "title": "How Data Moves in Production",
+      "subtitle": "The standard end-to-end processing pipeline.",
+      "bullets": [
+        {
+          "label": "Step 1: Extract",
+          "text": "Kafka and CDC connectors capture real-time application database events."
+        },
+        {
+          "label": "Step 2: Land (Bronze)",
+          "text": "Raw JSON payloads land un-mutated in cloud object storage."
+        },
+        {
+          "label": "Step 3: Transform (Silver/Gold)",
+          "text": "Spark and dbt scrub nulls, deduplicate records, and aggregate metrics."
+        },
+        {
+          "label": "Step 4: Serve",
+          "text": "Snowflake or BigQuery feeds real-time dashboards and AI feature stores."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "tag": "PRACTICAL CODE",
+      "title": "Parsing Raw JSON in PySpark",
+      "subtitle": "Enforcing schema and extracting structured fields.",
+      "code": "from pyspark.sql.functions import col, from_json\n\nraw_events = spark.readStream.format(\"kafka\").load()\nclean_df = (\n    raw_events\n    .select(from_json(col(\"value\"), event_schema).alias(\"data\"))\n    .select(\"data.user_id\", \"data.event_type\", \"data.timestamp\")\n    .filter(col(\"user_id\").isNotNull())\n)",
+      "bullets": [
+        {
+          "label": "Schema Enforcement",
+          "text": "Prevents corrupted or missing payload fields from entering the warehouse."
+        },
+        {
+          "label": "Decoupled Processing",
+          "text": "Parses raw events asynchronously without slowing down primary application APIs."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "BEST PRACTICES",
+      "title": "Pitfalls vs. Senior Engineering",
+      "subtitle": "Moving from ad-hoc scripts to resilient infrastructure.",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Common Pitfall: Point-to-Point Scripts",
+          "body": "Running un-orchestrated Python scripts with hardcoded SQL directly against production databases without failure retries."
+        },
+        {
+          "tone": "cyan",
+          "heading": "Senior Practice: Orchestrated Pipelines",
+          "body": "Building idempotent DAGs in Airflow/Dagster with automated schema checks, monitoring, and automated alerting."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "tag": "RECAP & NEXT LESSON",
+      "title": "Day 1 Summary: Core Takeaways",
+      "subtitle": "Mastering the foundation of modern data systems.",
+      "bullets": [
+        {
+          "label": "Raw to Reliable",
+          "text": "Data engineering bridges chaotic source data to reliable AI and analytics."
+        },
+        {
+          "label": "Four Stages",
+          "text": "Focus on Ingestion, Storage, Transformation, and Serving."
+        },
+        {
+          "label": "Production Standard",
+          "text": "Prioritize schema enforcement, idempotency, and automated orchestration."
+        }
+      ],
+      "cta": "Up Next (Day 2/7: Batch vs Streaming Pipelines) \u2014 Save & Follow"
+    }
+  ],
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 1/7 \u2014 Data Engineering Series\n\nData Science and AI get all the hype, but Data Engineering is what makes them actually work in production! \ud83c\udfd7\ufe0f\u26a1\n\nWithout solid data pipelines, teams spend 80% of their time fighting corrupted JSON logs, schema drift, and slow, failing SQL queries.\n\nHere is what Data Engineering really does:\n\ud83d\udd39 Ingestion: Reliably streaming data from apps, CDC, and third-party APIs.\n\ud83d\udd39 Storage: Structuring cloud lakes (S3/Iceberg) into organized medallion layers.\n\ud83d\udd39 Transformation: Using PySpark & dbt to clean, deduplicate, and model raw events.\n\ud83d\udd39 Serving: Delivering fast, secure tables to dashboards, feature stores, and LLMs.\n\n\ud83d\udc49 Are you currently building batch or streaming pipelines in your work?\n\n\ud83d\udd25 Up Next: Day 2/7: Batch vs Streaming Pipelines\n\nBookmark this post and follow @dataaimentor to complete the 7-day series!\n\n#dataengineering #etl #pyspark #sql #bigdata #dataarchitecture #databricks #snowflake #dbt #softwareengineering #machinelearning #dataaimentor"
+}

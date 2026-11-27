@@ -1,5 +1,5 @@
 {
-  "next_lesson_index": 0,
+  "next_lesson_index": 1,
   "posted_topics": [
     {
       "date": "2026-11-27",
@@ -8,6 +8,24 @@
       "pillar": "MCP Tools & Agentic AI",
       "slides_dir": "C:\\Users\\pspsa\\.gemini\\antigravity\\scratch\\instagram-data-ai-pipeline\\slides\\2026-11-27-mcp-tools",
       "post_url": "https://www.instagram.com/dataaimentor/p/DgQEPnoCFao/"
+    },
+    {
+      "date": "2026-11-27",
+      "series": "Data Engineering Series",
+      "week": 1,
+      "day": 1,
+      "topic": "What Data Engineering Really Does",
+      "pillar": "Data Engineering",
+      "slides_dir": "slides/2026-11-27-w1-d1-what-data-engineering-really-does",
+      "slide_urls": [
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-1.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-2.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-3.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-4.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-5.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-6.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-7.png"
+      ]
     }
   ]
 }
