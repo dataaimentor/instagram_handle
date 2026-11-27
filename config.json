@@ -1,0 +1,42 @@
+{
+  "niche": "Data & AI",
+  "mode": "sequential_course",
+  "curriculum_file": "C:\\Users\\pspsa\\.gemini\\antigravity\\scratch\\instagram-data-ai-pipeline\\curriculum.json",
+  "pillars": [
+    "Data Engineering",
+    "AI Engineering",
+    "MCP Tools",
+    "Gen AI",
+    "Agentic AI",
+    "Data Modelling",
+    "Data Preparation"
+  ],
+  "carousel_specs": {
+    "min_slides": 6,
+    "max_slides": 8,
+    "aspect_ratio": "4:5 (1080x1350)",
+    "visual_style": "Clean dark-slate & electric-cyan/amber tech infographic carousel, bold readable sans-serif typography, high contrast for mobile feed",
+    "slides_structure": [
+      "Slide 1 (Cover): Top tag shows 'WEEK X • DAY Y/7 • SERIES', bold hook title, and 'Part Y of 7' subtitle",
+      "Slide 2 (Why It Matters): Real-world bottleneck or misconception connecting to yesterday's lesson",
+      "Slide 3 (Core Mental Model): How the concept works under the hood in plain terms",
+      "Slide 4 (Architecture / Workflow): End-to-end step-by-step pipeline or system flow",
+      "Slide 5 (Deep-Dive Example): Concrete walkthrough with a clean schema, SQL/Python, or tool-call code snippet",
+      "Slide 6 (Pitfalls vs Best Practices): Common production mistakes vs what senior engineers do instead",
+      "Slide 7 (Scale & Tradeoffs): Performance, reliability, cost, or evaluation considerations",
+      "Slide 8 (Recap + Next Lesson Teaser): Crisp summary + teaser for Day Y+1 + 'Save this & follow @dataaimentor'"
+    ]
+  },
+  "caption_formula": {
+    "hook": "Series badge + 1 punchy opening line (e.g. 'Week 1, Day 1/7 — Data Engineering Series')",
+    "body": "3-4 short scannable bullet points expanding the deeper slides with practical insight",
+    "cta": "Tease tomorrow's next lesson in the series + ask viewers to save & follow so they don't miss the course",
+    "hashtags_count": "8-12 targeted niche + discovery hashtags"
+  },
+  "posting_window_ist": {
+    "timezone": "Asia/Kolkata",
+    "cron_start": "0 18 * * *",
+    "random_delay_minutes_min": 0,
+    "random_delay_minutes_max": 150
+  }
+}

@@ -1,0 +1,55 @@
+name: Daily Data & AI Instagram Course
+
+on:
+  schedule:
+    # 12:30 UTC = 6:00 PM IST daily
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Random peak-reach delay (0-90 min on scheduled runs)
+        if: github.event_name == 'schedule'
+        run: |
+          DELAY=$((RANDOM % 5400))
+          echo "Sleeping ${DELAY}s for random daily post time..."
+          sleep "$DELAY"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r cloud/requirements.txt
+
+      - name: Generate next sequential course slides & caption
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python cloud/generate_post.py
+
+      - name: Commit generated slides & progress
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add slides/ history.json curriculum.json latest_post.json
+          git commit -m "chore: add daily Data & AI course slides"
+          git push
+
+      - name: Create GitHub Release (triggers Zapier GitHub -> Instagram)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python -c "import json; print(json.load(open('latest_post.json'))['tag'])")
+          TITLE=$(python -c "import json; print(json.load(open('latest_post.json'))['title'])")
+          CAPTION=$(python -c "import json; print(json.load(open('latest_post.json'))['caption'])")
+          FILES=$(python -c "import json; print(' '.join(json.load(open('latest_post.json'))['slide_files']))")
+          gh release create "$TAG" $FILES --title "$TITLE" --notes "$CAPTION"

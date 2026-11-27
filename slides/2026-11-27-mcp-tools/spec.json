@@ -1,0 +1,70 @@
+{
+  "topic": "Why MCP Tools Change Agentic AI",
+  "pillar": "MCP Tools & Agentic AI",
+  "brand": "@dataaimentor",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "MCP Tools • Agentic AI",
+      "title": "Why MCP Tools Change How AI Agents Work",
+      "subtitle": "Stop writing fragile one-off API glue code for every LLM workflow.",
+      "cta": "Swipe to see the architecture ->"
+    },
+    {
+      "type": "cards",
+      "tag": "The Problem vs Standard",
+      "title": "Before vs With MCP",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Before MCP (Custom Glue)",
+          "body": "Every AI app re-implemented custom wrappers for Drive, SQL, Slack, and GitHub — brittle auth and zero reuse."
+        },
+        {
+          "tone": "cyan",
+          "heading": "With MCP (Model Context Protocol)",
+          "body": "One open standard exposes tools, schemas, and data sources so any compatible agent can plug in safely."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "tag": "How It Works",
+      "title": "3 Layers of an MCP Agent Pipeline",
+      "bullets": [
+        {
+          "label": "1. AI Agent (Client)",
+          "text": "Reads tool schemas and decides when to query data or trigger an action."
+        },
+        {
+          "label": "2. MCP Server",
+          "text": "Validates inputs, enforces scoped permissions, and executes the tool."
+        },
+        {
+          "label": "3. Data & Apps",
+          "text": "Warehouses, vector stores, notebooks, and SaaS APIs stay decoupled."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "tag": "Save This Checklist",
+      "title": "Build Better Agentic Pipelines",
+      "bullets": [
+        {
+          "label": "Typed Schemas First",
+          "text": "Clear parameter descriptions cut tool-calling errors dramatically."
+        },
+        {
+          "label": "Least-Privilege Grants",
+          "text": "Separate read-only queries from write/mutate actions."
+        },
+        {
+          "label": "Reusable Across Models",
+          "text": "Swap models without rewriting your data integrations."
+        }
+      ],
+      "cta": "Save this post & follow for daily Data & AI"
+    }
+  ]
+}

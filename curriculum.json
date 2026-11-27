@@ -1,0 +1,61 @@
+{
+  "course_name": "Data & AI Engineering Mastery",
+  "weeks": [
+    {
+      "week": 1,
+      "series_title": "Data Engineering Series",
+      "pillar": "Data Engineering",
+      "lessons": [
+        { "day": 1, "title": "What Data Engineering Really Does", "focus": "Raw events to reliable analytics & AI inputs, roles of ingestion, storage, transformation, and serving." },
+        { "day": 2, "title": "Batch vs Streaming Pipelines", "focus": "Latency vs cost tradeoffs, micro-batching, event time vs processing time, and when to pick each." },
+        { "day": 3, "title": "ETL vs ELT Explained", "focus": "Why cloud data warehouses flipped transform-before-load into load-then-transform with SQL/dbt." },
+        { "day": 4, "title": "Idempotency & Safe Backfills", "focus": "Why pipelines must produce identical results on retries, partition overwrites, and avoiding duplicate rows." },
+        { "day": 5, "title": "Partitioning, Clustering & Parquet", "focus": "Columnar storage, predicate pushdown, partition pruning, and cutting warehouse scan costs." },
+        { "day": 6, "title": "Orchestration & DAG Design", "focus": "Directed acyclic graphs, dependency management, retries, backpressure, and SLA alerting." },
+        { "day": 7, "title": "Data Quality & Observability", "focus": "Freshness, volume, schema drift, null-rate assertions, and circuit-breaking bad data before serving." }
+      ]
+    },
+    {
+      "week": 2,
+      "series_title": "Data Modelling & Prep Series",
+      "pillar": "Data Modelling & Data Preparation",
+      "lessons": [
+        { "day": 1, "title": "Data Preparation Playbook", "focus": "Handling missing values, type normalization, deduplication, outlier checks, and deterministic cleaning." },
+        { "day": 2, "title": "3NF vs Dimensional Modelling", "focus": "Why transactional OLTP databases normalize while analytical OLAP warehouses denormalize for speed." },
+        { "day": 3, "title": "Star Schema vs Snowflake Schema", "focus": "Fact tables (events/metrics) vs dimension tables (who/what/where/when) and grain selection." },
+        { "day": 4, "title": "Slowly Changing Dimensions (SCD 1, 2, 3)", "focus": "Tracking historical attribute changes over time using effective_from, effective_to, and is_current flags." },
+        { "day": 5, "title": "Medallion Architecture (Bronze Silver Gold)", "focus": "Raw immutable landing, cleaned conformed silver tables, and business/AI-ready gold aggregates." },
+        { "day": 6, "title": "Late-Arriving Data & Null Semantics", "focus": "Watermarks, unknown dimension keys, coalesce patterns, and avoiding broken joins." },
+        { "day": 7, "title": "AI-Ready Data & Feature Stores", "focus": "Bridging data engineering to ML/AI: point-in-time correctness, chunking metadata, and lineage." }
+      ]
+    },
+    {
+      "week": 3,
+      "series_title": "AI Engineering & Gen AI Series",
+      "pillar": "AI Engineering & Gen AI",
+      "lessons": [
+        { "day": 1, "title": "AI Engineer vs Prompt vs ML Engineer", "focus": "System integration, evals, retrieval, guardrails, and production reliability beyond single prompts." },
+        { "day": 2, "title": "LLMs Under the Hood for Engineers", "focus": "Tokens, context windows, temperature/top-p, latency drivers (TTFT vs TPS), and cost math." },
+        { "day": 3, "title": "Structured Outputs & Function Calling", "focus": "Enforcing JSON schemas, typed parameters, retry-on-validation-error, and deterministic routing." },
+        { "day": 4, "title": "Embeddings & Vector Search", "focus": "Dense vectors, cosine similarity, HNSW indexing, metadata filtering, and when lexical search wins." },
+        { "day": 5, "title": "Production RAG Architecture", "focus": "Semantic chunking, hybrid BM25 + vector retrieval, cross-encoder reranking, and citation grounding." },
+        { "day": 6, "title": "LLM Evals & Regression Testing", "focus": "Golden datasets, LLM-as-a-judge, faithfulness vs relevance metrics, and CI gates for prompts." },
+        { "day": 7, "title": "Prompt Caching, Routing & Latency", "focus": "Model tiering (flash vs pro), semantic caching, streaming UX, and cutting token bills." }
+      ]
+    },
+    {
+      "week": 4,
+      "series_title": "Agentic AI & MCP Tools Series",
+      "pillar": "Agentic AI & MCP Tools",
+      "lessons": [
+        { "day": 1, "title": "Workflows vs Autonomous Agents", "focus": "Deterministic DAGs vs dynamic tool-calling loops — picking the simplest reliable pattern." },
+        { "day": 2, "title": "Inside the Agent Execution Loop", "focus": "Goal decomposition, tool selection, observation parsing, error recovery, and stop conditions." },
+        { "day": 3, "title": "MCP Architecture Deep Dive", "focus": "Hosts, clients, servers, tools vs resources vs prompts, and stdio vs HTTP transports." },
+        { "day": 4, "title": "Designing Safe MCP Tools", "focus": "Least-privilege scopes, read vs mutate separation, input validation, and human-in-the-loop gates." },
+        { "day": 5, "title": "Agent Memory Architecture", "focus": "Working context, episodic logs, semantic retrieval memory, and avoiding context rot." },
+        { "day": 6, "title": "Multi-Agent Orchestration Patterns", "focus": "Supervisor-worker, parallel fan-out, pipeline handoffs, and keeping shared state clean." },
+        { "day": 7, "title": "Agent Observability & Guardrails", "focus": "Tracing tool calls, token budgets, loop detection, sandboxing, and post-run audits." }
+      ]
+    }
+  ]
+}
