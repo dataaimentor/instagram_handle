@@ -1,0 +1,133 @@
+{
+  "lesson": {
+    "week": 1,
+    "day": 2,
+    "total_days": 7,
+    "series_title": "Data Engineering Series",
+    "pillar": "Data Engineering",
+    "title": "Batch vs Streaming Pipelines",
+    "focus": "Latency vs cost tradeoffs, micro-batching, event time vs processing time, and when to pick each."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "WEEK 1 \u2022 DAY 2/7 \u2022 DATA ENGINEERING",
+      "highlight": "Part 2 of 7 \u2022 60-Second Read",
+      "title": "Delivery Trucks vs Water Pipes: How Data Moves",
+      "subtitle": "Batch vs Streaming: Learn how modern apps process data in plain English.",
+      "cta": "Swipe to learn simply ->"
+    },
+    {
+      "type": "cards",
+      "tag": "EVERYDAY ANALOGY",
+      "title": "Understanding Data Flow",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Batch: Daily Trash Pickup",
+          "body": "You collect trash all day and move it once at night. High latency (delay), but very low cost and simple to organize."
+        },
+        {
+          "tone": "cyan",
+          "heading": "Streaming: Tap Water Pipe",
+          "body": "Water flows continuously every time you open the tap. Zero waiting time, but costs more to keep pressure running 24/7."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "tag": "HOW IT FLOWS",
+      "title": "3 Ways Data Pipelines Process Orders",
+      "steps": [
+        {
+          "badge": "OPTION 1",
+          "label": "Batch Processing",
+          "text": "Collect 24 hours of sales, process all in 1 bulk job at midnight."
+        },
+        {
+          "badge": "OPTION 2",
+          "label": "Micro-Batching",
+          "text": "Group live sales into mini 5-minute bundles (e.g. Spark Streaming)."
+        },
+        {
+          "badge": "OPTION 3",
+          "label": "Real-Time Streaming",
+          "text": "Process every transaction in milliseconds (e.g. Apache Kafka)."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "REAL WORLD IMPACT",
+      "title": "Latency vs Cost Tradeoff",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Without Streaming (Fraud Alert)",
+          "body": "If your card is stolen, batch processing flags it tomorrow morning\u2014long after the thief spends your money."
+        },
+        {
+          "tone": "cyan",
+          "heading": "With Streaming (Instant Alert)",
+          "body": "Real-time pipelines inspect purchases in milliseconds, blocking fraudulent transactions before checkout completes."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "tag": "PLAIN ENGLISH EXAMPLE",
+      "title": "Event Time vs Processing Time",
+      "subtitle": "When an action happened vs when the server finally noticed it.",
+      "code": "# 1. Tap purchase on phone offline at 10:00 AM\nevent_time = '10:00:00'\n\n# 2. Server gets message late at 10:05 AM (bad wifi)\nprocessing_time = '10:05:00'\n\n# Pro Rule: Group data by actual event time!\npipeline.group_by(event_time)",
+      "bullets": [
+        {
+          "label": "Event Time",
+          "text": "The exact timestamp when the user performed the action."
+        },
+        {
+          "label": "Processing Time",
+          "text": "The timestamp when your database system actually received the data."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "MISTAKE VS PRO MOVE",
+      "title": "Choosing the Right Pipeline",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Beginner Trap",
+          "body": "Building complex 24/7 streaming for weekly executive reports. It drains cloud budgets and adds needless complexity."
+        },
+        {
+          "tone": "cyan",
+          "heading": "Pro Habit",
+          "body": "Use Batch for heavy analytics & reports. Save Streaming for live user alerts, recommendations, and fraud checks."
+        }
+      ]
+    },
+    {
+      "type": "recap",
+      "tag": "SHARE & SAVE",
+      "title": "3 Things You Now Know",
+      "bullets": [
+        {
+          "label": "1. Batch = Slow & Cheap",
+          "text": "Moves large data in scheduled bulk loads."
+        },
+        {
+          "label": "2. Streaming = Fast & Pricy",
+          "text": "Processes event-by-event instantly as it happens."
+        },
+        {
+          "label": "3. Event vs Processing Time",
+          "text": "Always measure when events happened, not when servers received them."
+        }
+      ],
+      "next_up": "UP NEXT: Day 3/7: ETL vs ELT Explained",
+      "cta": "Send this to a friend learning Data & AI!"
+    }
+  ],
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 2/7 \u2014 Data Engineering Series\n\nEver wondered how credit card companies block stolen cards in milliseconds, while your weekly shopping report takes until Monday morning to arrive?\n\nIt all comes down to Batch vs Streaming pipelines! Here is the breakdown:\n\n1\ufe0f\u20e3 Batch Pipelines: Like daily trash pickup. Cheap and efficient, but slow (data is processed in bulk every few hours or daily).\n2\ufe0f\u20e3 Streaming Pipelines: Like tap water. Constant flow and instant answers (data is processed event-by-event in milliseconds).\n3\ufe0f\u20e3 Micro-Batching: The happy middle ground! Grouping data every 10 seconds or 5 minutes.\n\n\ud83d\udca1 Pro Tip: Don't waste cloud budget streaming data that nobody looks at until Monday morning!\n\n\ud83d\udcac Quick Question: Does your product/company need instant real-time data, or are daily reports enough?\n\n\ud83d\udce9 Share this with a friend getting into tech & AI!\n\n\ud83d\udc40 Day 3/7: ETL vs ELT Explained\n\n#DataEngineering #AI #SoftwareEngineering #DataScience #TechBeginner #TechEducation #LearnToCode #CloudComputing #ApacheKafka #Databricks"
+}

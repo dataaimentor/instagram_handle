@@ -1,23 +1,23 @@
 {
-  "tag": "lesson-2026-11-27-w1-d1",
-  "title": "Week 1 Day 1: What Data Engineering Really Does",
-  "caption": "\ud83d\udcda Week 1 \u2022 Day 1/7 \u2014 Data Engineering Series\n\nData Science and AI get all the hype, but Data Engineering is what makes them actually work in production! \ud83c\udfd7\ufe0f\u26a1\n\nWithout solid data pipelines, teams spend 80% of their time fighting corrupted JSON logs, schema drift, and slow, failing SQL queries.\n\nHere is what Data Engineering really does:\n\ud83d\udd39 Ingestion: Reliably streaming data from apps, CDC, and third-party APIs.\n\ud83d\udd39 Storage: Structuring cloud lakes (S3/Iceberg) into organized medallion layers.\n\ud83d\udd39 Transformation: Using PySpark & dbt to clean, deduplicate, and model raw events.\n\ud83d\udd39 Serving: Delivering fast, secure tables to dashboards, feature stores, and LLMs.\n\n\ud83d\udc49 Are you currently building batch or streaming pipelines in your work?\n\n\ud83d\udd25 Up Next: Day 2/7: Batch vs Streaming Pipelines\n\nBookmark this post and follow @dataaimentor to complete the 7-day series!\n\n#dataengineering #etl #pyspark #sql #bigdata #dataarchitecture #databricks #snowflake #dbt #softwareengineering #machinelearning #dataaimentor",
+  "tag": "lesson-2026-11-28-w1-d2",
+  "title": "Week 1 Day 2: Batch vs Streaming Pipelines",
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 2/7 \u2014 Data Engineering Series\n\nEver wondered how credit card companies block stolen cards in milliseconds, while your weekly shopping report takes until Monday morning to arrive?\n\nIt all comes down to Batch vs Streaming pipelines! Here is the breakdown:\n\n1\ufe0f\u20e3 Batch Pipelines: Like daily trash pickup. Cheap and efficient, but slow (data is processed in bulk every few hours or daily).\n2\ufe0f\u20e3 Streaming Pipelines: Like tap water. Constant flow and instant answers (data is processed event-by-event in milliseconds).\n3\ufe0f\u20e3 Micro-Batching: The happy middle ground! Grouping data every 10 seconds or 5 minutes.\n\n\ud83d\udca1 Pro Tip: Don't waste cloud budget streaming data that nobody looks at until Monday morning!\n\n\ud83d\udcac Quick Question: Does your product/company need instant real-time data, or are daily reports enough?\n\n\ud83d\udce9 Share this with a friend getting into tech & AI!\n\n\ud83d\udc40 Day 3/7: ETL vs ELT Explained\n\n#DataEngineering #AI #SoftwareEngineering #DataScience #TechBeginner #TechEducation #LearnToCode #CloudComputing #ApacheKafka #Databricks",
   "slide_urls": [
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-1.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-2.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-3.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-4.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-5.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-6.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-7.png"
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-1.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-2.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-3.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-4.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-5.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-6.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-7.png"
   ],
   "slide_files": [
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-1.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-2.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-3.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-4.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-5.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-6.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-7.png"
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-1.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-2.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-3.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-4.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-5.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-6.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-7.png"
   ]
 }
