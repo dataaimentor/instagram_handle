@@ -1,23 +1,23 @@
 {
-  "tag": "lesson-2026-11-28-w1-d2",
-  "title": "Week 1 Day 2: Batch vs Streaming Pipelines",
-  "caption": "\ud83d\udcda Week 1 \u2022 Day 2/7 \u2014 Data Engineering Series\n\nEver wondered how credit card companies block stolen cards in milliseconds, while your weekly shopping report takes until Monday morning to arrive?\n\nIt all comes down to Batch vs Streaming pipelines! Here is the breakdown:\n\n1\ufe0f\u20e3 Batch Pipelines: Like daily trash pickup. Cheap and efficient, but slow (data is processed in bulk every few hours or daily).\n2\ufe0f\u20e3 Streaming Pipelines: Like tap water. Constant flow and instant answers (data is processed event-by-event in milliseconds).\n3\ufe0f\u20e3 Micro-Batching: The happy middle ground! Grouping data every 10 seconds or 5 minutes.\n\n\ud83d\udca1 Pro Tip: Don't waste cloud budget streaming data that nobody looks at until Monday morning!\n\n\ud83d\udcac Quick Question: Does your product/company need instant real-time data, or are daily reports enough?\n\n\ud83d\udce9 Share this with a friend getting into tech & AI!\n\n\ud83d\udc40 Day 3/7: ETL vs ELT Explained\n\n#DataEngineering #AI #SoftwareEngineering #DataScience #TechBeginner #TechEducation #LearnToCode #CloudComputing #ApacheKafka #Databricks",
+  "tag": "lesson-2026-11-29-w1-d3",
+  "title": "Week 1 Day 3: ETL vs ELT Explained",
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 3/7 \u2014 Data Engineering Series\n\nEver wondered how tech companies process billions of user clicks without breaking their systems?\n\nHere is how data pipelines evolved:\n\n1\ufe0f\u20e3 ETL (Extract -> Transform -> Load) was built when server storage was super expensive, so engineers had to clean data BEFORE saving it.\n2\ufe0f\u20e3 Cloud storage changed everything! ELT (Extract -> Load -> Transform) lets us dump raw data first because cloud storage is super cheap.\n3\ufe0f\u20e3 Tools like SQL & dbt clean and format data inside the cloud warehouse whenever AI models or dashboards need it.\n\nWhich analogy clicked best for you: raw groceries or kitchen prep? Drop your pick below! \ud83d\udcac\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\nTease: Tomorrow is Day 4/7: Idempotency & Safe Backfills \u26a1\ufe0f\n\n#dataengineering #sql #dbt #etl #elt #dataai #techlearning #beginnersintech #clouddata #datascience",
   "slide_urls": [
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-1.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-2.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-3.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-4.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-5.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-6.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-7.png"
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-1.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-2.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-3.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-4.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png"
   ],
   "slide_files": [
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-1.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-2.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-3.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-4.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-5.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-6.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-7.png"
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-1.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-2.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-3.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-4.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png"
   ]
 }

@@ -1,0 +1,130 @@
+{
+  "lesson": {
+    "week": 1,
+    "day": 3,
+    "total_days": 7,
+    "series_title": "Data Engineering Series",
+    "pillar": "Data Engineering",
+    "title": "ETL vs ELT Explained",
+    "focus": "Why cloud data warehouses flipped transform-before-load into load-then-transform with SQL/dbt."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "WEEK 1 \u2022 DAY 3/7 \u2022 DATA ENGINEERING",
+      "highlight": "Part 3 of 7 \u2022 60-Second Read",
+      "title": "Why Modern Tech Flipped How Data Moves",
+      "subtitle": "ETL vs ELT: How cheap cloud storage changed tech forever.",
+      "cta": "Swipe to learn simply ->"
+    },
+    {
+      "type": "cards",
+      "tag": "EVERYDAY ANALOGY",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Old Way: Kitchen Prep First (ETL)",
+          "body": "Chop and cook all food before storing it. If your recipe changes later, you must throw it out and start over."
+        },
+        {
+          "tone": "cyan",
+          "heading": "New Way: Store First, Cook Later (ELT)",
+          "body": "Dump fresh ingredients straight into a giant fridge. Cook whatever recipe you need on demand using raw food."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "tag": "HOW IT FLOWS",
+      "title": "The 3 Steps of Modern Data Pipelines",
+      "steps": [
+        {
+          "badge": "STEP 1",
+          "label": "Extract (E)",
+          "text": "Grab raw data from apps, databases, or APIs without altering it."
+        },
+        {
+          "badge": "STEP 2",
+          "label": "Load (L)",
+          "text": "Dump raw data straight into cloud warehouses like Snowflake."
+        },
+        {
+          "badge": "STEP 3",
+          "label": "Transform (T)",
+          "text": "Clean and format raw data inside cloud storage using SQL."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "REAL WORLD IMPACT",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "ETL Era (Old Server Tech)",
+          "body": "Slow and expensive. Raw data was thrown away during prep, so new business questions took weeks to answer."
+        },
+        {
+          "tone": "cyan",
+          "heading": "ELT Era (Modern Cloud Tech)",
+          "body": "Fast and cheap. Raw data is kept safe forever, letting developers write SQL to build AI reports in minutes."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "tag": "PLAIN ENGLISH EXAMPLE",
+      "title": "Cleaning Raw Sales Data inside Storage",
+      "subtitle": "Using SQL (Data Query Language) to clean raw stored data on demand.",
+      "code": "-- 1. Read raw orders from cloud warehouse\nSELECT \n  user_id,\n  price_cents / 100 AS price_usd -- convert to dollars\nFROM raw_orders\nWHERE status = 'COMPLETED'; -- filter bad rows",
+      "bullets": [
+        {
+          "label": "Raw Preserved",
+          "text": "The raw_orders table stays unchanged, so original data is never lost."
+        },
+        {
+          "label": "Instant Fixes",
+          "text": "If logic changes tomorrow, just update SQL without re-downloading data."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "MISTAKE VS PRO MOVE",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Beginner Trap",
+          "body": "Cleaning and altering data before loading it into storage. You lose historical details permanently!"
+        },
+        {
+          "tone": "cyan",
+          "heading": "Pro Habit",
+          "body": "Load raw data first into your cloud warehouse, then transform with SQL/dbt so history is always safe."
+        }
+      ]
+    },
+    {
+      "type": "recap",
+      "tag": "SHARE & SAVE",
+      "title": "3 Things You Now Know",
+      "bullets": [
+        {
+          "label": "1. Sequence Flip",
+          "text": "ETL cleaned data before saving; ELT saves raw data first, then cleans with SQL."
+        },
+        {
+          "label": "2. Cloud Advantage",
+          "text": "Cheap cloud storage made keeping every piece of raw data affordable."
+        },
+        {
+          "label": "3. Future Proof",
+          "text": "Keeping raw data lets engineers answer new AI and business questions anytime."
+        }
+      ],
+      "next_up": "UP NEXT: Day 4/7: Idempotency & Safe Backfills",
+      "cta": "Send this to a friend learning Data & AI!"
+    }
+  ],
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 3/7 \u2014 Data Engineering Series\n\nEver wondered how tech companies process billions of user clicks without breaking their systems?\n\nHere is how data pipelines evolved:\n\n1\ufe0f\u20e3 ETL (Extract -> Transform -> Load) was built when server storage was super expensive, so engineers had to clean data BEFORE saving it.\n2\ufe0f\u20e3 Cloud storage changed everything! ELT (Extract -> Load -> Transform) lets us dump raw data first because cloud storage is super cheap.\n3\ufe0f\u20e3 Tools like SQL & dbt clean and format data inside the cloud warehouse whenever AI models or dashboards need it.\n\nWhich analogy clicked best for you: raw groceries or kitchen prep? Drop your pick below! \ud83d\udcac\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\nTease: Tomorrow is Day 4/7: Idempotency & Safe Backfills \u26a1\ufe0f\n\n#dataengineering #sql #dbt #etl #elt #dataai #techlearning #beginnersintech #clouddata #datascience"
+}
