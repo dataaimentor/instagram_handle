@@ -1,5 +1,5 @@
 {
-  "next_lesson_index": 3,
+  "next_lesson_index": 4,
   "posted_topics": [
     {
       "date": "2026-11-27",
@@ -61,6 +61,24 @@
         "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png",
         "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png",
         "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "series": "Data Engineering Series",
+      "week": 1,
+      "day": 4,
+      "topic": "Idempotency & Safe Backfills",
+      "pillar": "Data Engineering",
+      "slides_dir": "slides/2026-11-30-w1-d4-idempotency-safe-backfills",
+      "slide_urls": [
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png",
+        "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png"
       ]
     }
   ]

@@ -1,0 +1,138 @@
+{
+  "lesson": {
+    "week": 1,
+    "day": 4,
+    "total_days": 7,
+    "series_title": "Data Engineering Series",
+    "pillar": "Data Engineering",
+    "title": "Idempotency & Safe Backfills",
+    "focus": "Why pipelines must produce identical results on retries, partition overwrites, and avoiding duplicate rows."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "WEEK 1 \u2022 DAY 4/7 \u2022 DATA ENGINEERING",
+      "highlight": "Part 4 of 7 \u2022 60-Second Read",
+      "title": "Why Pressing Pay Twice Shouldn't Charge You Double",
+      "subtitle": "No heavy jargon \u2014 how data pipelines run safely on retries.",
+      "cta": "Swipe to learn simply ->"
+    },
+    {
+      "type": "cards",
+      "tag": "EVERYDAY ANALOGY",
+      "title": "The Coffee Shop Register",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Imagine This Chaos...",
+          "body": "You tap your card and the screen freezes. You tap again. The register charges you twice ($10 total for 1 coffee)."
+        },
+        {
+          "tone": "cyan",
+          "heading": "The Smart System Fix...",
+          "body": "The register assigns a unique receipt ID. Tapping 5 times still processes only one $5 charge. That's Idempotency!"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "tag": "HOW IT FLOWS",
+      "title": "4 Steps to Safe Data Retries",
+      "steps": [
+        {
+          "badge": "STEP 1",
+          "label": "Data Arrives",
+          "text": "Raw user actions stream into the pipeline."
+        },
+        {
+          "badge": "STEP 2",
+          "label": "Check Unique ID",
+          "text": "System checks if event ID was already saved."
+        },
+        {
+          "badge": "STEP 3",
+          "label": "Partition Overwrite",
+          "text": "Replaces old partition data cleanly."
+        },
+        {
+          "badge": "STEP 4",
+          "label": "Clean Output",
+          "text": "Zero duplicate rows, even after 10 retries."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "REAL WORLD IMPACT",
+      "title": "Why Idempotency Matters",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Without It",
+          "body": "System crashes cause duplicate billing, broken charts, and fake user metrics."
+        },
+        {
+          "tone": "cyan",
+          "heading": "With It",
+          "body": "Pipelines self-heal after failures without duplicate rows or manual cleanup."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "tag": "PLAIN ENGLISH EXAMPLE",
+      "title": "Safe SQL Insert with Overwrite",
+      "subtitle": "Replacing data cleanly instead of appending duplicate rows.",
+      "code": "-- Replace today's data safely\nINSERT OVERWRITE TABLE daily_sales\nPARTITION (date = '2026-03-30')\nSELECT user_id, order_total\nFROM raw_orders;\n-- Safe to run 1x or 100x!",
+      "bullets": [
+        {
+          "label": "Overwrite Mode",
+          "text": "Deletes existing date data before writing fresh rows."
+        },
+        {
+          "label": "Retry Safe",
+          "text": "Running this code multiple times yields identical results."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "MISTAKE VS PRO MOVE",
+      "title": "Pipeline Design Rule",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Beginner Trap",
+          "body": "Using simple APPEND mode on retries, doubling rows every time a pipeline restarts."
+        },
+        {
+          "tone": "cyan",
+          "heading": "Pro Habit",
+          "body": "Designing idempotent jobs using unique transaction IDs or clean partition overwrites."
+        }
+      ]
+    },
+    {
+      "type": "recap",
+      "tag": "SHARE & SAVE",
+      "title": "3 Things You Now Know",
+      "bullets": [
+        {
+          "label": "1. Idempotency",
+          "text": "1 run or 100 runs always produces the exact same clean result."
+        },
+        {
+          "label": "2. Retries Happen",
+          "text": "Network errors occur daily \u2014 systems must retry safely."
+        },
+        {
+          "label": "3. No Duplicates",
+          "text": "Unique IDs & partition overwrites protect your data quality."
+        }
+      ],
+      "next_up": "UP NEXT: Day 5/7: Partitioning, Clustering & Parquet",
+      "cta": "Send this to a friend learning Data & AI!"
+    }
+  ],
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 4/7 \u2014 Data Engineering Series\n\nEver wonder why pressing 'Order' twice during bad Wi-Fi doesn't buy you two laptops? \ud83d\uded2 Tech systems use a crucial concept called Idempotency!\n\nHere is what you need to know today:\n1\ufe0f\u20e3 Idempotency means running a process 1 time or 100 times gives the exact same result.\n2\ufe0f\u20e3 Network glitches cause job retries constantly. Without safe design, retries create duplicate billing and bad metrics.\n3\ufe0f\u20e3 Engineers use unique transaction keys & partition overwrites to keep data clean.\n\n\ud83d\udcac Have you ever been double-charged by an app because of a system glitch? Let us know below!\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\n\ud83d\udd25 Coming tomorrow: Day 5/7: Partitioning, Clustering & Parquet!\n\n#dataengineering #softwareengineering #techforbeginners #data #ai #database #sql #learntech #coding"
+}

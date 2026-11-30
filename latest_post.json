@@ -1,23 +1,23 @@
 {
-  "tag": "lesson-2026-11-29-w1-d3",
-  "title": "Week 1 Day 3: ETL vs ELT Explained",
-  "caption": "\ud83d\udcda Week 1 \u2022 Day 3/7 \u2014 Data Engineering Series\n\nEver wondered how tech companies process billions of user clicks without breaking their systems?\n\nHere is how data pipelines evolved:\n\n1\ufe0f\u20e3 ETL (Extract -> Transform -> Load) was built when server storage was super expensive, so engineers had to clean data BEFORE saving it.\n2\ufe0f\u20e3 Cloud storage changed everything! ELT (Extract -> Load -> Transform) lets us dump raw data first because cloud storage is super cheap.\n3\ufe0f\u20e3 Tools like SQL & dbt clean and format data inside the cloud warehouse whenever AI models or dashboards need it.\n\nWhich analogy clicked best for you: raw groceries or kitchen prep? Drop your pick below! \ud83d\udcac\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\nTease: Tomorrow is Day 4/7: Idempotency & Safe Backfills \u26a1\ufe0f\n\n#dataengineering #sql #dbt #etl #elt #dataai #techlearning #beginnersintech #clouddata #datascience",
+  "tag": "lesson-2026-11-30-w1-d4",
+  "title": "Week 1 Day 4: Idempotency & Safe Backfills",
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 4/7 \u2014 Data Engineering Series\n\nEver wonder why pressing 'Order' twice during bad Wi-Fi doesn't buy you two laptops? \ud83d\uded2 Tech systems use a crucial concept called Idempotency!\n\nHere is what you need to know today:\n1\ufe0f\u20e3 Idempotency means running a process 1 time or 100 times gives the exact same result.\n2\ufe0f\u20e3 Network glitches cause job retries constantly. Without safe design, retries create duplicate billing and bad metrics.\n3\ufe0f\u20e3 Engineers use unique transaction keys & partition overwrites to keep data clean.\n\n\ud83d\udcac Have you ever been double-charged by an app because of a system glitch? Let us know below!\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\n\ud83d\udd25 Coming tomorrow: Day 5/7: Partitioning, Clustering & Parquet!\n\n#dataengineering #softwareengineering #techforbeginners #data #ai #database #sql #learntech #coding",
   "slide_urls": [
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-1.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-2.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-3.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-4.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png"
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png"
   ],
   "slide_files": [
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-1.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-2.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-3.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-4.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png"
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png"
   ]
 }
