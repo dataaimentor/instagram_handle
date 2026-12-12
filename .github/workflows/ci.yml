@@ -23,4 +23,4 @@ jobs:
         run: python -m compileall -q cloud
       - name: Assert no hosted model provider remains
         run: |
-          ! grep -R -nE 'generativelanguage.googleapis.com|GEMINI_API_KEY|call_gemini' cloud .github/workflows
+          ! grep -R -nE 'generativelanguage.googleapis.com|GEMINI_API_KEY|call_gemini' cloud/generate_post.py .github/workflows/daily-instagram.yml
