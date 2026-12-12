@@ -14,9 +14,7 @@ Automated 24/7 cloud pipeline using **GitHub Actions** + **Zapier**:
    git remote add origin https://github.com/<YOUR_USERNAME>/instagram-data-ai-pipeline.git
    git push -u origin main
    ```
-2. **Add `GEMINI_API_KEY` to GitHub Repository Secrets:**
-   - Repo → **Settings → Secrets and variables → Actions → New repository secret**
-   - Name: `GEMINI_API_KEY` (get a free key from Google AI Studio)
+2. No model API secret is required. The scheduled workflow starts local Ollama and loads Qwen3 4B before generating the carousel.
 3. **Link a Facebook Page to `@dataaimentor` (required by Meta / Zapier):**
    - Instagram app → **Edit Profile → Page → Create or Connect a Facebook Page**
    - Re-authorize Zapier: https://mcp.zapier.com/api/v1/connect-auth/InstagramBusinessCLIAPI?accountId=29369335
