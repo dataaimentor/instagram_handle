@@ -6,9 +6,6 @@ import json
 import os
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,14 +16,9 @@ CURRICULUM_PATH = ROOT / "curriculum.json"
 HISTORY_PATH = ROOT / "history.json"
 
 IST = timezone(timedelta(hours=5, minutes=30))
-DEFAULT_MODELS = [
-    m.strip()
-    for m in os.environ.get(
-        "GEMINI_MODEL",
-        "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash,gemini-3.1-pro",
-    ).split(",")
-    if m.strip()
-]
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:4b")
+
 
 W, H = 1080, 1350
 PAD_X = 72
@@ -61,101 +53,34 @@ def load_font(size: int, bold: bool = False, mono: bool = False) -> ImageFont.Fr
     return ImageFont.load_default()
 
 
-def discover_models(api_key: str) -> list[str]:
-    """Discover generateContent models available for this API key, prioritized."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
-    candidates: list[str] = []
+def call_local_model(prompt: str) -> dict:
+    """Generate structured content using the local Ollama daemon only."""
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "format": "json",
+        "think": False,
+        "options": {"temperature": 0.75, "num_ctx": 8192, "num_predict": 8192},
+    }
+    req = urllib.request.Request(
+        OLLAMA_HOST + "/api/chat",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        for m in data.get("models", []):
-            if "generateContent" not in m.get("supportedGenerationMethods", []):
-                continue
-            name = m.get("name", "").removeprefix("models/")
-            lower = name.lower()
-            if any(
-                skip in lower
-                for skip in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")
-            ):
-                continue
-            if "gemini" in lower:
-                candidates.append(name)
+        with urllib.request.urlopen(req, timeout=600) as response:
+            data = json.loads(response.read().decode("utf-8"))
     except Exception as exc:
-        print(f"Model discovery warning: {exc}", file=sys.stderr)
-
-    def rank(name: str) -> tuple[int, str]:
-        lower = name.lower()
-        if lower == "gemini-3.8-flash":
-            return (0, lower)
-        if "3." in lower and "flash" in lower:
-            return (1, lower)
-        if "flash" in lower:
-            return (2, lower)
-        if "3." in lower and "pro" in lower:
-            return (3, lower)
-        if "pro" in lower:
-            return (4, lower)
-        return (5, lower)
-
-    ordered = list(DEFAULT_MODELS)
-    for c in sorted(set(candidates), key=rank):
-        if c not in ordered:
-            ordered.append(c)
-    print(f"Candidate Gemini models: {ordered[:10]}", file=sys.stderr)
-    return ordered[:10]
-
-
-def call_gemini(prompt: str, api_key: str) -> dict:
-    """Call Gemini REST API with dynamic model discovery, retries, and fallback."""
-    payload = json.dumps(
-        {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.75,
-                "responseMimeType": "application/json",
-            },
-        }
-    ).encode("utf-8")
-
-    models = discover_models(api_key)
-    last_err: Exception | None = None
-    for round_delay in (0, 15):
-        if round_delay:
-            print(f"All models busy; waiting {round_delay}s before second pass...", file=sys.stderr)
-            time.sleep(round_delay)
-        for model in models:
-            url = (
-                f"https://generativelanguage.googleapis.com/v1beta/models/"
-                f"{model}:generateContent?key={api_key}"
-            )
-            for attempt, delay in enumerate((0, 4), start=1):
-                if delay:
-                    print(f"Retrying {model} (attempt {attempt}) in {delay}s...", file=sys.stderr)
-                    time.sleep(delay)
-                req = urllib.request.Request(
-                    url,
-                    data=payload,
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                try:
-                    with urllib.request.urlopen(req, timeout=90) as resp:
-                        data = json.loads(resp.read().decode("utf-8"))
-                    text = data["candidates"][0]["content"]["parts"][0]["text"]
-                    return json.loads(text)
-                except urllib.error.HTTPError as exc:
-                    body = exc.read().decode("utf-8", errors="replace")
-                    last_err = RuntimeError(f"Gemini API error {exc.code} ({model}): {body}")
-                    if exc.code in (400, 404):
-                        break
-                    if exc.code in (429, 500, 502, 503, 504):
-                        continue
-                    raise last_err from exc
-                except (urllib.error.URLError, TimeoutError) as exc:
-                    last_err = RuntimeError(f"Network error ({model}): {exc}")
-                    continue
-
-    raise last_err or RuntimeError("Gemini API failed with unknown error")
+        raise RuntimeError(f"Local Ollama inference failed at {OLLAMA_HOST}: {exc}") from exc
+    raw = (data.get("message") or {}).get("content", "").strip()
+    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+    raw = re.sub(r"^\`\`\`(?:json)?\s*|\s*\`\`\`$", "", raw, flags=re.S)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Local model returned invalid JSON: {raw[:300]}") from exc
 
 
 def flatten_lessons(curriculum: dict) -> list[dict]:
@@ -181,7 +106,7 @@ def flatten_lessons(curriculum: dict) -> list[dict]:
     return items
 
 
-def extend_curriculum_if_needed(curriculum: dict, index: int, api_key: str) -> dict:
+def extend_curriculum_if_needed(curriculum: dict, index: int) -> dict:
     """Auto-append a new 7-day advanced week if index reaches end of curriculum."""
     flat = flatten_lessons(curriculum)
     if index < len(flat):
@@ -204,13 +129,13 @@ Schema:
   ]
 }}
 """
-    new_week = call_gemini(prompt, api_key)
+    new_week = call_local_model(prompt)
     curriculum.setdefault("weeks", []).append(new_week)
     CURRICULUM_PATH.write_text(json.dumps(curriculum, indent=2) + "\n", encoding="utf-8")
     return curriculum
 
 
-def generate_lesson_content(lesson: dict, next_lesson: dict | None, api_key: str) -> dict:
+def generate_lesson_content(lesson: dict, next_lesson: dict | None) -> dict:
     """Use Gemini to generate a 7-slide beginner-friendly, shareable carousel + caption."""
     next_teaser = (
         f"Day {next_lesson['day']}/{next_lesson['total_days']}: {next_lesson['title']}"
@@ -289,7 +214,7 @@ Return strict JSON:
   "caption": "..."
 }}
 """
-    return call_gemini(prompt, api_key)
+    return call_local_model(prompt)
 
 
 def wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
@@ -674,9 +599,6 @@ def slugify(text: str) -> str:
 
 
 def main() -> int:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY environment variable is required.")
 
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     branch = os.environ.get("GITHUB_REF_NAME", "main").strip() or "main"
@@ -685,12 +607,12 @@ def main() -> int:
     history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
     idx = int(history.get("next_lesson_index", 0))
 
-    curriculum = extend_curriculum_if_needed(curriculum, idx, api_key)
+    curriculum = extend_curriculum_if_needed(curriculum, idx)
     flat = flatten_lessons(curriculum)
     lesson = flat[idx]
     next_lesson = flat[idx + 1] if idx + 1 < len(flat) else None
 
-    generated = generate_lesson_content(lesson, next_lesson, api_key)
+    generated = generate_lesson_content(lesson, next_lesson)
     slides = generated["slides"][:8]
     caption = generated["caption"][:2200]
 
