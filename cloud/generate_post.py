@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -136,7 +137,7 @@ Schema:
 
 
 def generate_lesson_content(lesson: dict, next_lesson: dict | None) -> dict:
-    """Use Gemini to generate a 7-slide beginner-friendly, shareable carousel + caption."""
+    """Use local Qwen3 to generate a 7-slide beginner-friendly carousel and caption."""
     next_teaser = (
         f"Day {next_lesson['day']}/{next_lesson['total_days']}: {next_lesson['title']}"
         if next_lesson
