@@ -31,9 +31,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r cloud/requirements.txt
 
-      - name: Generate next sequential course slides & caption
+      - name: Install and start local Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve >/tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          ollama pull qwen3:4b
+
+      - name: Generate next sequential course slides & caption (local Qwen3)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OLLAMA_HOST: http://127.0.0.1:11434
+          OLLAMA_MODEL: qwen3:4b
         run: python cloud/generate_post.py
 
       - name: Commit generated slides & progress
