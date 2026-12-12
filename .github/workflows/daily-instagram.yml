@@ -1,9 +1,11 @@
 name: Daily Data & AI Instagram Course
 
 on:
-  schedule:
-    # 12:30 UTC = 6:00 PM IST daily
-    - cron: "30 12 * * *"
+  # Schedule paused on 12 Dec 2026: @dataaimentor now gets 3 posts a day from dataaimentor-content-platform (08:00 IST reel) and the guides lessons; carousels reached 0 to 4 accounts each, against about 100 for reels.
+  # To post on a schedule again, uncomment the schedule lines below (or revert this PR).
+  # schedule:
+  #  # 12:30 UTC = 6:00 PM IST daily
+  #  - cron: "30 12 * * *"
   workflow_dispatch:
 
 permissions:
