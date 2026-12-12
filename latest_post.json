@@ -1,23 +1,23 @@
 {
-  "tag": "lesson-2026-11-30-w1-d4",
-  "title": "Week 1 Day 4: Idempotency & Safe Backfills",
-  "caption": "\ud83d\udcda Week 1 \u2022 Day 4/7 \u2014 Data Engineering Series\n\nEver wonder why pressing 'Order' twice during bad Wi-Fi doesn't buy you two laptops? \ud83d\uded2 Tech systems use a crucial concept called Idempotency!\n\nHere is what you need to know today:\n1\ufe0f\u20e3 Idempotency means running a process 1 time or 100 times gives the exact same result.\n2\ufe0f\u20e3 Network glitches cause job retries constantly. Without safe design, retries create duplicate billing and bad metrics.\n3\ufe0f\u20e3 Engineers use unique transaction keys & partition overwrites to keep data clean.\n\n\ud83d\udcac Have you ever been double-charged by an app because of a system glitch? Let us know below!\n\n\ud83d\udce9 Share this with a friend getting into tech!\n\n\ud83d\udd25 Coming tomorrow: Day 5/7: Partitioning, Clustering & Parquet!\n\n#dataengineering #softwareengineering #techforbeginners #data #ai #database #sql #learntech #coding",
+  "tag": "lesson-2026-12-12-w1-d5",
+  "title": "Week 1 Day 5: Partitioning, Clustering & Parquet",
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 5/7 \u2014 Data Engineering Series\n\nWhy apps need clean data before smart AI? \ud83e\udd14\n\n\u2705 Your grocery store picks red apples FAST (not all boxes)\n\u2705 Netflix finds your shows WITHOUT checking EVERY user\n\u2705 Parquet stores data so filters work in seconds\n\n\ud83d\udc49 What\u2019s ONE thing you\u2019d change in your data system today?\n\nShare this with a friend getting into tech! \ud83d\udc47\n\nNext: Day 6/7: Orchestration & DAG Design\n\n#DataEngineering #DataScience #AI #MachineLearning #DataAnalytics #TechForBeginners #DataEngineeringTips #Parquet #DataPipeline #DataCareer #DataEngineeringCourse",
   "slide_urls": [
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png",
-    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png"
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-1.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-2.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-3.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-4.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-5.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-6.png",
+    "https://raw.githubusercontent.com/dataaimentor/instagram_handle/main/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-7.png"
   ],
   "slide_files": [
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png",
-    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png"
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-1.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-2.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-3.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-4.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-5.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-6.png",
+    "/home/runner/work/instagram_handle/instagram_handle/slides/2026-12-12-w1-d5-partitioning-clustering-parquet/slide-7.png"
   ]
 }

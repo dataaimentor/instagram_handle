@@ -1,0 +1,128 @@
+{
+  "lesson": {
+    "week": 1,
+    "day": 5,
+    "total_days": 7,
+    "series_title": "Data Engineering Series",
+    "pillar": "Data Engineering",
+    "title": "Partitioning, Clustering & Parquet",
+    "focus": "Columnar storage, predicate pushdown, partition pruning, and cutting warehouse scan costs."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "WEEK 1 \u2022 DAY 5/7 \u2022 DATA ENGINEERING",
+      "highlight": "Part 5 of 7 \u2022 60-Second Read",
+      "title": "Why Apps Need Clean Data Before Smart AI",
+      "subtitle": "No heavy jargon \u2014 just how real systems actually work."
+    },
+    {
+      "type": "cards",
+      "tag": "EVERYDAY ANALOGY",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Imagine This Chaos...",
+          "body": "Your grocery store has 1000 boxes of apples, but you only want red ones. You check every box manually \u2014 slow, error-prone, and you miss the best apples."
+        },
+        {
+          "tone": "cyan",
+          "heading": "The Smart System Fix...",
+          "body": "Store apples by color first (red, green), then just pick red boxes \u2014 fast, accurate, and no wasted effort."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "tag": "HOW IT FLOWS",
+      "steps": [
+        {
+          "badge": "STEP 1",
+          "label": "Organize by Color",
+          "text": "Sort data into groups (e.g., red apples)"
+        },
+        {
+          "badge": "STEP 2",
+          "label": "Filter by Color",
+          "text": "Only check red boxes, skip green"
+        },
+        {
+          "badge": "STEP 3",
+          "label": "Save Efficiently",
+          "text": "Store red apples in compact, column-based files (Parquet)"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "REAL WORLD IMPACT",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Without It...",
+          "body": "Netflix recommends wrong shows because it checks ALL user data \u2014 slow, frustrating, and wrong suggestions."
+        },
+        {
+          "tone": "cyan",
+          "heading": "With It...",
+          "body": "Netflix finds your favorite shows FAST by checking ONLY your preferences \u2014 smooth, accurate, no lag."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "tag": "PLAIN ENGLISH EXAMPLE",
+      "title": "What Happens When You Tap Order",
+      "subtitle": "How Parquet helps find orders quickly",
+      "code": "SELECT order_id FROM orders\nWHERE color = 'red'  # Only red orders\nLIMIT 100",
+      "bullets": [
+        {
+          "label": "Why this works",
+          "text": "Checks only red orders (not all)"
+        },
+        {
+          "label": "Real benefit",
+          "text": "Saves time \u2014 finds orders in seconds, not minutes"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "tag": "MISTAKE VS PRO MOVE",
+      "cards": [
+        {
+          "tone": "amber",
+          "heading": "Beginner Trap",
+          "body": "Checking EVERY order \u2014 slow, expensive"
+        },
+        {
+          "tone": "cyan",
+          "heading": "Pro Habit",
+          "body": "Check ONLY red orders \u2014 smart, fast, cost-saving"
+        }
+      ]
+    },
+    {
+      "type": "recap",
+      "tag": "SHARE & SAVE",
+      "title": "3 Things You Now Know",
+      "bullets": [
+        {
+          "label": "1. Partitioning",
+          "text": "Sorting data by key (like color) first"
+        },
+        {
+          "label": "2. Parquet",
+          "text": "Column-based storage for quick reads"
+        },
+        {
+          "label": "3. Predicate Pushdown",
+          "text": "Filtering data before scanning"
+        }
+      ],
+      "next_up": "UP NEXT: Day 6/7: Orchestration & DAG Design",
+      "cta": "Send this to a friend learning Data & AI!"
+    }
+  ],
+  "caption": "\ud83d\udcda Week 1 \u2022 Day 5/7 \u2014 Data Engineering Series\n\nWhy apps need clean data before smart AI? \ud83e\udd14\n\n\u2705 Your grocery store picks red apples FAST (not all boxes)\n\u2705 Netflix finds your shows WITHOUT checking EVERY user\n\u2705 Parquet stores data so filters work in seconds\n\n\ud83d\udc49 What\u2019s ONE thing you\u2019d change in your data system today?\n\nShare this with a friend getting into tech! \ud83d\udc47\n\nNext: Day 6/7: Orchestration & DAG Design\n\n#DataEngineering #DataScience #AI #MachineLearning #DataAnalytics #TechForBeginners #DataEngineeringTips #Parquet #DataPipeline #DataCareer #DataEngineeringCourse"
+}
